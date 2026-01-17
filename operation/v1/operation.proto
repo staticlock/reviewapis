@@ -1,0 +1,60 @@
+syntax = "proto3";
+
+package api.operation.v1;
+// http 接口使用
+import "google/api/annotations.proto";
+// 参数校验
+import "validate/validate.proto";
+
+option go_package = "review-o/api/operation/v1;v1";
+option java_multiple_files = true;
+option java_package = "api.operation.v1";
+//定义平台端服务
+service Operation {
+  //审核 用户端的评价
+  rpc AuditReview (AuditReviewRequest) returns (AuditReviewReply){
+    option(google.api.http)={
+      post: "o/v1/review/audit",
+      body: "*"
+    };
+  };
+  //审核 商家端的申诉
+  rpc AuditAppeal (AuditAppealRequest) returns (AuditAppealReply){
+    option(google.api.http)={
+      post: "o/v1/appeal/audit",
+      body: "*"
+    };
+  };
+  //审核 商家端的回复
+//  rpc AuditReply (AuditAppealRequest) returns (AuditAppealReply){
+//    option(google.api.http)={
+//      post: "/v1/audit",
+//      body: "*"
+//    };
+//  };
+}
+message AuditReviewRequest{
+  int64 reviewID = 1 [(validate.rules).int64 = {gt:0}];
+  int32 status = 2 [(validate.rules).int32 = {gt:0}];
+  string opUser = 3 [(validate.rules).string = {min_len: 1, max_len: 50}];
+  string opReason = 4 [(validate.rules).string = {max_len: 200}];
+  optional string opRemark = 5 [(validate.rules).string = {max_len: 200}];
+}
+message AuditReviewReply{
+
+}
+message AuditAppealRequest {
+  int64 userID =1 [(validate.rules).int64 = {gt:0}];
+  int64 orderID =2 [(validate.rules).int64 = {gt:0}];
+  int32 score =3 [(validate.rules).int32 = {in:[1,2,3,4,5]}];
+  int32 serviceScore =4 [(validate.rules).int32 = {in:[1,2,3,4,5]}];
+  int32 expressScore =5 [(validate.rules).int32 = {in:[1,2,3,4,5]}];
+  string content =6 [(validate.rules).string = {min_len: 1, max_len: 200}];
+  string picInfo =7;
+  string videoInfo =8;
+  bool anonymous =9;
+}
+
+message AuditAppealReply {
+  int64 reviewID = 1 [(validate.rules).int64 = {gt:0}];
+}

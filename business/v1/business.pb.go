@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.11
 // 	protoc        v6.31.1
-// source: api/business/v1/business.proto
+// source: business/v1/business.proto
 
 package v1
 
@@ -37,7 +37,7 @@ type ReplyReviewRequest struct {
 
 func (x *ReplyReviewRequest) Reset() {
 	*x = ReplyReviewRequest{}
-	mi := &file_api_business_v1_business_proto_msgTypes[0]
+	mi := &file_business_v1_business_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -49,7 +49,7 @@ func (x *ReplyReviewRequest) String() string {
 func (*ReplyReviewRequest) ProtoMessage() {}
 
 func (x *ReplyReviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_business_v1_business_proto_msgTypes[0]
+	mi := &file_business_v1_business_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -62,7 +62,7 @@ func (x *ReplyReviewRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReplyReviewRequest.ProtoReflect.Descriptor instead.
 func (*ReplyReviewRequest) Descriptor() ([]byte, []int) {
-	return file_api_business_v1_business_proto_rawDescGZIP(), []int{0}
+	return file_business_v1_business_proto_rawDescGZIP(), []int{0}
 }
 
 func (x *ReplyReviewRequest) GetReviewID() int64 {
@@ -109,7 +109,7 @@ type ReplyReviewReply struct {
 
 func (x *ReplyReviewReply) Reset() {
 	*x = ReplyReviewReply{}
-	mi := &file_api_business_v1_business_proto_msgTypes[1]
+	mi := &file_business_v1_business_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -121,7 +121,7 @@ func (x *ReplyReviewReply) String() string {
 func (*ReplyReviewReply) ProtoMessage() {}
 
 func (x *ReplyReviewReply) ProtoReflect() protoreflect.Message {
-	mi := &file_api_business_v1_business_proto_msgTypes[1]
+	mi := &file_business_v1_business_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -134,7 +134,7 @@ func (x *ReplyReviewReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReplyReviewReply.ProtoReflect.Descriptor instead.
 func (*ReplyReviewReply) Descriptor() ([]byte, []int) {
-	return file_api_business_v1_business_proto_rawDescGZIP(), []int{1}
+	return file_business_v1_business_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *ReplyReviewReply) GetReplyID() int64 {
@@ -144,11 +144,11 @@ func (x *ReplyReviewReply) GetReplyID() int64 {
 	return 0
 }
 
-var File_api_business_v1_business_proto protoreflect.FileDescriptor
+var File_business_v1_business_proto protoreflect.FileDescriptor
 
-const file_api_business_v1_business_proto_rawDesc = "" +
+const file_business_v1_business_proto_rawDesc = "" +
 	"\n" +
-	"\x1eapi/business/v1/business.proto\x12\x0fapi.business.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x17validate/validate.proto\"\xce\x01\n" +
+	"\x1abusiness/v1/business.proto\x12\x0fapi.business.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x17validate/validate.proto\"\xce\x01\n" +
 	"\x12ReplyReviewRequest\x12#\n" +
 	"\breviewID\x18\x01 \x01(\x03B\a\xfaB\x04\"\x02 \x00R\breviewID\x12!\n" +
 	"\astoreID\x18\x02 \x01(\x03B\a\xfaB\x04\"\x02 \x00R\astoreID\x12$\n" +
@@ -163,23 +163,23 @@ const file_api_business_v1_business_proto_rawDesc = "" +
 	"\x0fapi.business.v1P\x01Z\x1breview-b/api/business/v1;v1b\x06proto3"
 
 var (
-	file_api_business_v1_business_proto_rawDescOnce sync.Once
-	file_api_business_v1_business_proto_rawDescData []byte
+	file_business_v1_business_proto_rawDescOnce sync.Once
+	file_business_v1_business_proto_rawDescData []byte
 )
 
-func file_api_business_v1_business_proto_rawDescGZIP() []byte {
-	file_api_business_v1_business_proto_rawDescOnce.Do(func() {
-		file_api_business_v1_business_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_api_business_v1_business_proto_rawDesc), len(file_api_business_v1_business_proto_rawDesc)))
+func file_business_v1_business_proto_rawDescGZIP() []byte {
+	file_business_v1_business_proto_rawDescOnce.Do(func() {
+		file_business_v1_business_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_business_v1_business_proto_rawDesc), len(file_business_v1_business_proto_rawDesc)))
 	})
-	return file_api_business_v1_business_proto_rawDescData
+	return file_business_v1_business_proto_rawDescData
 }
 
-var file_api_business_v1_business_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
-var file_api_business_v1_business_proto_goTypes = []any{
+var file_business_v1_business_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_business_v1_business_proto_goTypes = []any{
 	(*ReplyReviewRequest)(nil), // 0: api.business.v1.ReplyReviewRequest
 	(*ReplyReviewReply)(nil),   // 1: api.business.v1.ReplyReviewReply
 }
-var file_api_business_v1_business_proto_depIdxs = []int32{
+var file_business_v1_business_proto_depIdxs = []int32{
 	0, // 0: api.business.v1.Business.ReplyReview:input_type -> api.business.v1.ReplyReviewRequest
 	1, // 1: api.business.v1.Business.ReplyReview:output_type -> api.business.v1.ReplyReviewReply
 	1, // [1:2] is the sub-list for method output_type
@@ -189,26 +189,26 @@ var file_api_business_v1_business_proto_depIdxs = []int32{
 	0, // [0:0] is the sub-list for field type_name
 }
 
-func init() { file_api_business_v1_business_proto_init() }
-func file_api_business_v1_business_proto_init() {
-	if File_api_business_v1_business_proto != nil {
+func init() { file_business_v1_business_proto_init() }
+func file_business_v1_business_proto_init() {
+	if File_business_v1_business_proto != nil {
 		return
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
-			RawDescriptor: unsafe.Slice(unsafe.StringData(file_api_business_v1_business_proto_rawDesc), len(file_api_business_v1_business_proto_rawDesc)),
+			RawDescriptor: unsafe.Slice(unsafe.StringData(file_business_v1_business_proto_rawDesc), len(file_business_v1_business_proto_rawDesc)),
 			NumEnums:      0,
 			NumMessages:   2,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
-		GoTypes:           file_api_business_v1_business_proto_goTypes,
-		DependencyIndexes: file_api_business_v1_business_proto_depIdxs,
-		MessageInfos:      file_api_business_v1_business_proto_msgTypes,
+		GoTypes:           file_business_v1_business_proto_goTypes,
+		DependencyIndexes: file_business_v1_business_proto_depIdxs,
+		MessageInfos:      file_business_v1_business_proto_msgTypes,
 	}.Build()
-	File_api_business_v1_business_proto = out.File
-	file_api_business_v1_business_proto_goTypes = nil
-	file_api_business_v1_business_proto_depIdxs = nil
+	File_business_v1_business_proto = out.File
+	file_business_v1_business_proto_goTypes = nil
+	file_business_v1_business_proto_depIdxs = nil
 }
